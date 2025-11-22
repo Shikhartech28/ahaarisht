@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - AHAARISHT</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo">AHAARISHT</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/products.html">Shop</a>
+          <a href="/admin.html">Admin</a>
+          <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="admin-section">
+      <div class="container">
+        <div id="login-form-container" class="login-container">
+          <h1>Admin Login</h1>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" required />
+            </div>
+            <button type="submit" class="cta-btn">Login</button>
+            <p class="form-note"></p>
+            <!-- admin@brewandspice.com / admin123 -->
+          </form>
+        </div>
+
+        <div id="admin-panel" class="admin-panel" style="display: none;">
+          <h1>Product Management</h1>
+
+          <div class="admin-actions">
+            <button id="add-product-btn" class="cta-btn">Add New Product</button>
+          </div>
+
+          <div id="product-form-container" class="product-form-container" style="display: none;">
+            <h2 id="form-title">Add Product</h2>
+            <form id="product-form">
+              <input type="hidden" id="product-id" />
+              <div class="form-group">
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="product-description">Description</label>
+                <textarea id="product-description" name="description" rows="3" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="product-price">Price ($)</label>
+                  <input type="number" id="product-price" name="price" step="0.01" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label for="product-stock">Stock</label>
+                  <input type="number" id="product-stock" name="stock" min="0" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="product-category">Category</label>
+                <select id="product-category" name="category" required>
+                  <option value="coffee">Coffee</option>
+                  <option value="chai">Chai</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="product-image">Image URL</label>
+                <input type="url" id="product-image" name="image_url" required />
+              </div>
+              <div class="form-group checkbox-group">
+                <label>
+                  <input type="checkbox" id="product-featured" name="featured" />
+                  Featured Product
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="cta-btn">Save Product</button>
+                <button type="button" id="cancel-form-btn" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="products-list" class="products-list">
+            <div class="loading">Loading products...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>AHAARISHT</h3>
+          <p>Premium premixes for coffee and chai lovers</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: jbfoodwork@gmail.com</p>
+          <p>Phone: +1 (555) 123-4567</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 AHAARISHT. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>
